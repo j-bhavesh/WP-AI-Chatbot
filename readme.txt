@@ -1,5 +1,5 @@
 === AI Chatbot Pro ===
-Contributors: yourcompany
+Contributors: Bhavesh Jethava
 Tags: chatbot, openai, chatgpt, ai, customer support, live chat, gpt-4
 Requires at least: 5.8
 Tested up to: 6.7
