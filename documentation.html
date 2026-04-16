@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot Pro – Documentation</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #2d3748;
+      background: #f7f8fc;
+    }
+    a { color: #3b82f6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Layout ── */
+    .wrapper { display: flex; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: #1e293b;
+      color: #cbd5e1;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      padding: 0 0 40px;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 20px;
+      border-bottom: 1px solid #334155;
+    }
+    .sidebar-brand .icon {
+      width: 36px; height: 36px;
+      background: #3b82f6;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .sidebar-brand h1 { font-size: 15px; font-weight: 700; color: #f1f5f9; line-height: 1.2; }
+    .sidebar-brand span { font-size: 11px; color: #64748b; }
+    .sidebar nav { padding: 16px 0; }
+    .nav-section { padding: 8px 20px 4px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
+    .sidebar nav a {
+      display: block;
+      padding: 7px 20px;
+      color: #94a3b8;
+      font-size: 13.5px;
+      transition: color .15s, background .15s;
+      border-left: 3px solid transparent;
+    }
+    .sidebar nav a:hover, .sidebar nav a.active {
+      color: #f1f5f9;
+      background: #334155;
+      border-left-color: #3b82f6;
+      text-decoration: none;
+    }
+
+    /* ── Main ── */
+    .main { margin-left: 260px; flex: 1; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
+      color: #fff;
+      padding: 60px 60px 50px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59,130,246,.25);
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .hero p { font-size: 16px; color: #94a3b8; max-width: 560px; margin-bottom: 28px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; }
+    .hero-meta .badge {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* ── Content ── */
+    .content { padding: 50px 60px 80px; max-width: 900px; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 60px; }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: #3b82f6;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 24px; font-weight: 700; color: #1e293b;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+    h3 { font-size: 17px; font-weight: 700; color: #1e293b; margin: 28px 0 8px; }
+    p { margin-bottom: 14px; }
+
+    /* ── Alert boxes ── */
+    .alert {
+      display: flex; gap: 14px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .alert-icon { font-size: 20px; flex-shrink: 0; line-height: 1.4; }
+    .alert-info    { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+    .alert-warning { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+    .alert-success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    .alert-danger  { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+    /* ── Steps ── */
+    .steps { counter-reset: step; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      display: flex; gap: 16px;
+      margin-bottom: 18px;
+    }
+    .steps li::before {
+      content: counter(step);
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: #3b82f6; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      margin-top: 2px;
+    }
+    .steps li .step-body strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+    .steps li .step-body p { margin: 0; font-size: 13.5px; color: #475569; }
+
+    /* ── Code ── */
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 13px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      color: #be123c;
+    }
+    pre {
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 20px 22px;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+    }
+    pre code {
+      background: none; border: none; padding: 0;
+      color: #e2e8f0;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    /* ── Table ── */
+    .table-wrap { overflow-x: auto; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    thead th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    tbody td {
+      padding: 9px 14px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+
+    /* ── Feature grid ── */
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .feature-card .fi { font-size: 26px; margin-bottom: 8px; }
+    .feature-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .feature-card p { font-size: 13px; color: #64748b; margin: 0; }
+
+    /* ── Shortcode block ── */
+    .shortcode-block {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .shortcode-block code { font-size: 14px; }
+    .shortcode-block p { margin: 8px 0 0; font-size: 13.5px; color: #475569; }
+
+    /* ── FAQ ── */
+    details {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    summary {
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 18px; color: #94a3b8; }
+    details[open] summary::after { content: "−"; }
+    details[open] summary { border-bottom: 1px solid #e2e8f0; }
+    .faq-body { padding: 14px 18px; font-size: 14px; color: #475569; }
+    .faq-body p { margin-bottom: 8px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+
+    /* ── Changelog ── */
+    .changelog-item { margin-bottom: 28px; }
+    .changelog-version {
+      display: inline-block;
+      background: #3b82f6; color: #fff;
+      font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    .changelog-item ul { padding-left: 20px; }
+    .changelog-item li { font-size: 13.5px; color: #475569; margin-bottom: 4px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .hero, .content { padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ═══════════════════════════════ SIDEBAR ═══════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="icon">💬</div>
+      <div>
+        <h1>AI Chatbot Pro</h1>
+        <span>Documentation v1.1.0</span>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-section">Getting Started</div>
+      <a href="#overview">Overview</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#installation">Installation</a>
+      <a href="#api-key">Getting an API Key</a>
+      <a href="#quick-setup">Quick Setup</a>
+
+      <div class="nav-section">Configuration</div>
+      <a href="#settings">Settings Page</a>
+      <a href="#agents">AI Agents</a>
+      <a href="#training">Training & Prompts</a>
+      <a href="#appearance">Appearance</a>
+
+      <div class="nav-section">Usage</div>
+      <a href="#shortcode">Shortcode</a>
+      <a href="#widget">Chat Widget</a>
+      <a href="#conversation">Conversation Memory</a>
+
+      <div class="nav-section">Reference</div>
+      <a href="#faq">FAQ</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#changelog">Changelog</a>
+    </nav>
+  </aside>
+
+  <!-- ════════════════════════════════ MAIN ════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">Official Documentation</div>
+      <h1>AI Chatbot Pro</h1>
+      <p>A professional ChatGPT-powered chat widget for WordPress with conversation memory, multiple AI agents, and encrypted API key storage.</p>
+      <div class="hero-meta">
+        <div class="badge">📦 Version 1.1.0</div>
+        <div class="badge">🟢 Requires WordPress 5.8+</div>
+        <div class="badge">🐘 Requires PHP 7.4+</div>
+        <div class="badge">🤖 Powered by OpenAI</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ─── OVERVIEW ─── -->
+      <div class="section" id="overview">
+        <div class="section-label">Introduction</div>
+        <h2>Overview</h2>
+        <p>AI Chatbot Pro embeds an intelligent chat widget on your WordPress site powered by OpenAI's GPT models. Visitors can type questions and receive instant AI-generated replies — with the full conversation history sent as context on every message, so the AI always remembers what was said.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="fi">🧠</div>
+            <strong>Conversation Memory</strong>
+            <p>Every message is saved and replayed to the AI so it always has full context.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🤖</div>
+            <strong>Multiple AI Agents</strong>
+            <p>Default, Sales, Support, and Custom agents — each with its own model and system prompt.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🔒</div>
+            <strong>Encrypted API Key</strong>
+            <p>Your OpenAI key is stored with AES-256-CBC encryption — never in plain text.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🎨</div>
+            <strong>Fully Customizable</strong>
+            <p>Brand color, position, chatbot name, welcome message — all configurable.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">📱</div>
+            <strong>Mobile Responsive</strong>
+            <p>Works on all screen sizes. Mobile display can be enabled or disabled.</p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🔧</div>
+            <strong>Shortcode Support</strong>
+            <p>Embed the chatbot on any page using <code>[ai_chatbot]</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── REQUIREMENTS ─── -->
+      <div class="section" id="requirements">
+        <div class="section-label">Before You Begin</div>
+        <h2>Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>WordPress</td><td>5.8</td><td>6.4 or higher</td></tr>
+              <tr><td>PHP</td><td>7.4</td><td>8.1 or higher</td></tr>
+              <tr><td>PHP extension</td><td>OpenSSL</td><td>OpenSSL (enabled by default on most hosts)</td></tr>
+              <tr><td>OpenAI Account</td><td>Free account</td><td>Paid account with credits added</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert alert-warning">
+          <div class="alert-icon">⚠️</div>
+          <div><strong>Billing required:</strong> OpenAI's API is a paid service. Even a brand-new API key will return a "quota exceeded" error until you add a credit card and purchase credits at <a href="https://platform.openai.com/settings/organization/billing" target="_blank">platform.openai.com/settings/organization/billing</a>.</div>
+        </div>
+      </div>
+
+      <!-- ─── INSTALLATION ─── -->
+      <div class="section" id="installation">
+        <div class="section-label">Setup</div>
+        <h2>Installation</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-body">
+              <strong>Upload the plugin</strong>
+              <p>Upload the <code>ai-chatbot-pro</code> folder to <code>/wp-content/plugins/</code> on your server, or install via <strong>Plugins → Add New → Upload Plugin</strong> in WordPress admin.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Activate the plugin</strong>
+              <p>Go to <strong>Plugins</strong> in your WordPress admin and click <strong>Activate</strong> next to AI Chatbot Pro.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Open the settings</strong>
+              <p>In the WordPress admin sidebar click <strong>AI Chatbot → Settings</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Enter your OpenAI API key</strong>
+              <p>Paste your key (starts with <code>sk-</code>) into the API Key field and click <strong>Save Settings</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Test the connection</strong>
+              <p>Click <strong>Test API Connection</strong> to confirm the key is valid and your account has credits.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Visit your website</strong>
+              <p>The chat bubble will appear in the bottom-right corner of every page automatically.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ─── API KEY ─── -->
+      <div class="section" id="api-key">
+        <div class="section-label">OpenAI</div>
+        <h2>Getting an OpenAI API Key</h2>
+        <ol class="steps">
+          <li>
+            <div class="step-body">
+              <strong>Create an account</strong>
+              <p>Go to <a href="https://platform.openai.com" target="_blank">platform.openai.com</a> and sign up or log in.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Add billing</strong>
+              <p>Go to <strong>Settings → Billing</strong>, click <strong>Add payment method</strong>, and add your card. Then click <strong>Add to credit balance</strong> — the minimum top-up is $5 USD.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Create an API key</strong>
+              <p>Go to <strong>Settings → API Keys</strong>, click <strong>Create new secret key</strong>, give it a name, and copy the key immediately — it is only shown once.</p>
+            </div>
+          </li>
+          <li>
+            <div class="step-body">
+              <strong>Paste into the plugin</strong>
+              <p>In WordPress go to <strong>AI Chatbot → Settings</strong>, paste the key, and save.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="alert alert-info">
+          <div class="alert-icon">💡</div>
+          <div><strong>Cost estimate:</strong> Using GPT-3.5 Turbo (the default model), 1,000 chat messages cost roughly $0.10–$0.20. A $5 top-up will last most sites for months.</div>
+        </div>
+      </div>
+
+      <!-- ─── QUICK SETUP ─── -->
+      <div class="section" id="quick-setup">
+        <div class="section-label">Setup</div>
+        <h2>Quick Setup Checklist</h2>
+        <div class="alert alert-success">
+          <div class="alert-icon">✅</div>
+          <div>
+            <strong>Minimum steps to go live:</strong><br>
+            1. Plugin activated &nbsp;|&nbsp;
+            2. API key saved &nbsp;|&nbsp;
+            3. API connection test passed &nbsp;|&nbsp;
+            4. Billing added on OpenAI
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SETTINGS ─── -->
+      <div class="section" id="settings">
+        <div class="section-label">Configuration</div>
+        <h2>Settings Page</h2>
+        <p>Navigate to <strong>AI Chatbot → Settings</strong> to configure the plugin.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Field</th><th>Description</th><th>Default</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>API Key</strong></td><td>Your OpenAI secret key. Stored encrypted (AES-256-CBC) in the database.</td><td>—</td></tr>
+              <tr><td><strong>Chatbot Name</strong></td><td>The name displayed in the chat header.</td><td>AI Assistant</td></tr>
+              <tr><td><strong>Welcome Message</strong></td><td>The first message shown when the chat opens.</td><td>Hello! How can I help you today?</td></tr>
+              <tr><td><strong>Start Open</strong></td><td>If checked, the chat window opens automatically when the page loads.</td><td>Off</td></tr>
+              <tr><td><strong>Position</strong></td><td>Where the chat bubble appears — bottom-right or bottom-left.</td><td>Bottom-Right</td></tr>
+              <tr><td><strong>Theme Color</strong></td><td>Primary brand color used for the header and send button.</td><td>#0073aa</td></tr>
+              <tr><td><strong>Show on Mobile</strong></td><td>If unchecked, the chatbot is hidden on mobile devices.</td><td>On</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── AGENTS ─── -->
+      <div class="section" id="agents">
+        <div class="section-label">Configuration</div>
+        <h2>AI Agents</h2>
+        <p>The plugin supports four agent types, each independently configurable with its own AI model and system prompt. Agents let you deploy different "personalities" of the chatbot on different pages.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Agent</th><th>Shortcode</th><th>Intended Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Default</strong></td><td><code>[ai_chatbot]</code></td><td>General purpose assistant (footer widget uses this agent)</td></tr>
+              <tr><td><strong>Sales</strong></td><td><code>[ai_chatbot agent="sales"]</code></td><td>Help visitors learn about products and pricing</td></tr>
+              <tr><td><strong>Support</strong></td><td><code>[ai_chatbot agent="support"]</code></td><td>Troubleshoot problems and answer how-to questions</td></tr>
+              <tr><td><strong>Custom</strong></td><td><code>[ai_chatbot agent="custom"]</code></td><td>Any purpose — fully defined by your system prompt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── TRAINING ─── -->
+      <div class="section" id="training">
+        <div class="section-label">Configuration</div>
+        <h2>Training &amp; System Prompts</h2>
+        <p>Go to <strong>AI Chatbot → Training &amp; Agents</strong> to set a custom system prompt (training context) for each agent. The system prompt is sent to OpenAI before every conversation to define the AI's personality and knowledge.</p>
+
+        <h3>Example — Sales Agent Prompt</h3>
+        <pre><code>You are a friendly sales assistant for Patel Import Export.
+Help customers find products, answer pricing questions, and guide
+them through the ordering process. Always be polite and helpful.
+If you don't know an answer, say "Let me connect you with our team."
+
+Our business hours are Monday–Saturday, 9 AM – 6 PM IST.
+Our email is sales@patelimportexport.com.</code></pre>
+
+        <h3>Example — Support Agent Prompt</h3>
+        <pre><code>You are a customer support specialist for Patel Import Export.
+Help customers track orders, resolve issues, and answer product questions.
+Be empathetic and solution-focused. Escalate urgent issues to support@patelimportexport.com.</code></pre>
+
+        <div class="alert alert-info">
+          <div class="alert-icon">💡</div>
+          <div><strong>Tip:</strong> The more specific your system prompt, the better the AI performs. Include your company name, products, tone of voice, and any limitations you want the AI to respect.</div>
+        </div>
+      </div>
+
+      <!-- ─── APPEARANCE ─── -->
+      <div class="section" id="appearance">
+        <div class="section-label">Configuration</div>
+        <h2>Appearance Customization</h2>
+        <p>The chat widget reads a <code>--acbp-primary-color</code> CSS variable for all brand colors. You can override it in your theme's custom CSS for advanced styling:</p>
+        <pre><code>/* Override chatbot colors in your theme */
+#acbp-chat-widget {
+  --acbp-primary-color: #e11d48;   /* your brand color */
+}
+
+/* Change widget width */
+.acbp-window {
+  width: 380px;
+}</code></pre>
+      </div>
+
+      <!-- ─── SHORTCODE ─── -->
+      <div class="section" id="shortcode">
+        <div class="section-label">Usage</div>
+        <h2>Shortcode</h2>
+        <p>Use the shortcode to embed the chatbot inside any page, post, or widget area instead of the default footer bubble.</p>
+
+        <div class="shortcode-block">
+          <code>[ai_chatbot]</code>
+          <p>Embeds the Default agent.</p>
+        </div>
+        <div class="shortcode-block">
+          <code>[ai_chatbot agent="sales"]</code>
+          <p>Embeds the Sales agent with its own model and system prompt.</p>
+        </div>
+        <div class="shortcode-block">
+          <code>[ai_chatbot agent="support"]</code>
+          <p>Embeds the Support agent.</p>
+        </div>
+        <div class="shortcode-block">
+          <code>[ai_chatbot agent="custom"]</code>
+          <p>Embeds the Custom agent.</p>
+        </div>
+
+        <div class="alert alert-info">
+          <div class="alert-icon">💡</div>
+          <div>When the shortcode is used on a page, the footer widget will <strong>not</strong> render a second copy — the plugin detects this automatically.</div>
+        </div>
+      </div>
+
+      <!-- ─── WIDGET ─── -->
+      <div class="section" id="widget">
+        <div class="section-label">Usage</div>
+        <h2>Chat Widget</h2>
+        <p>The chat widget appears automatically on all pages of your site (unless a shortcode has been placed on the page). It includes:</p>
+        <ul style="padding-left:20px; margin-bottom:14px;">
+          <li style="margin-bottom:6px;"><strong>Bubble button</strong> — click to open / close the chat window.</li>
+          <li style="margin-bottom:6px;"><strong>Header</strong> — shows the chatbot name and online status indicator.</li>
+          <li style="margin-bottom:6px;"><strong>Message area</strong> — scrollable conversation thread with timestamps.</li>
+          <li style="margin-bottom:6px;"><strong>Typing indicator</strong> — animated dots shown while the AI is responding.</li>
+          <li style="margin-bottom:6px;"><strong>Trash icon</strong> — clears the current conversation from the database.</li>
+          <li style="margin-bottom:6px;"><strong>Escape key</strong> — closes the chat window.</li>
+        </ul>
+      </div>
+
+      <!-- ─── CONVERSATION ─── -->
+      <div class="section" id="conversation">
+        <div class="section-label">Usage</div>
+        <h2>Conversation Memory</h2>
+        <p>Every user message and AI reply is saved to the <code>wp_acbp_conversations</code> database table. When a user sends a new message, the plugin fetches the last <strong>20 messages</strong> from that session and includes them all in the API request — so the AI always has full context of the conversation.</p>
+
+        <h3>Session Tracking</h3>
+        <p>Sessions are tracked with a secure <strong>HttpOnly cookie</strong> (<code>acbp_session</code>) that expires after 7 days. A new session ID is generated using cryptographically secure random bytes, making it impossible to guess another user's session.</p>
+
+        <h3>Automatic Cleanup</h3>
+        <p>Conversations older than <strong>30 days</strong> are automatically removed from the database to keep it clean.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Database Table</th><th>Column</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td rowspan="6"><code>wp_acbp_conversations</code></td><td><code>id</code></td><td>Auto-increment primary key</td></tr>
+              <tr><td><code>session_id</code></td><td>64-character hex session identifier</td></tr>
+              <tr><td><code>user_id</code></td><td>WordPress user ID (0 for guests)</td></tr>
+              <tr><td><code>role</code></td><td><code>user</code> or <code>assistant</code></td></tr>
+              <tr><td><code>content</code></td><td>Message text</td></tr>
+              <tr><td><code>agent_type</code></td><td>Which agent handled this message</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─── FAQ ─── -->
+      <div class="section" id="faq">
+        <div class="section-label">Help</div>
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+          <summary>The chat says "Sorry, something went wrong" — what's wrong?</summary>
+          <div class="faq-body">
+            <p>This is almost always one of two things:</p>
+            <p><strong>1. No billing on OpenAI</strong> — go to <a href="https://platform.openai.com/settings/organization/billing" target="_blank">platform.openai.com/settings/organization/billing</a>, add a card, and purchase at least $5 in credits.</p>
+            <p><strong>2. Wrong API key</strong> — re-enter your key in <strong>AI Chatbot → Settings</strong> and use the <strong>Test API Connection</strong> button to verify it works.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Why do I get "quota exceeded" on a brand new API key?</summary>
+          <div class="faq-body">
+            <p>OpenAI no longer gives free credits to new accounts. A new API key without a funded balance will immediately return a quota exceeded error. Add credits at <a href="https://platform.openai.com/settings/organization/billing" target="_blank">platform.openai.com</a>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Is my API key secure?</summary>
+          <div class="faq-body">
+            <p>Yes. Your API key is encrypted using <strong>AES-256-CBC</strong> with a unique 256-bit key generated per site before being saved to the WordPress options table. The encryption key is stored separately from the encrypted key.</p>
+            <p>The raw API key is only ever held in PHP memory during a request — it is never written to logs or exposed in the browser.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Which OpenAI models are supported?</summary>
+          <div class="faq-body">
+            <p>The plugin supports <strong>GPT-3.5 Turbo</strong>, <strong>GPT-4</strong>, and <strong>GPT-4 Turbo Preview</strong>. You can select a different model per agent in <strong>AI Chatbot → Training &amp; Agents</strong>.</p>
+            <p>GPT-3.5 Turbo is the default and is the most cost-effective. GPT-4 produces higher quality responses but costs significantly more per token.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Can I hide the chatbot on specific pages?</summary>
+          <div class="faq-body">
+            <p>Currently the chatbot appears on all pages by default. To hide it on specific pages, you can add this to your theme's <code>functions.php</code>:</p>
+            <pre style="margin:8px 0 0;"><code>add_filter('acbp_should_display', function($show) {
+    if (is_page('contact')) return false;
+    return $show;
+});</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Can guests (non-logged-in visitors) use the chatbot?</summary>
+          <div class="faq-body">
+            <p>Yes. The chatbot works for all visitors. Sessions are tracked with a secure cookie so their conversation persists while browsing your site.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I clear a user's conversation from the admin?</summary>
+          <div class="faq-body">
+            <p>Users can clear their own conversation by clicking the trash icon in the chat header. Conversations are also automatically removed after 30 days. Direct database access to the <code>wp_acbp_conversations</code> table is possible via phpMyAdmin if needed.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do I use a different agent on different pages?</summary>
+          <div class="faq-body">
+            <p>Use the shortcode with the <code>agent</code> attribute on any page:</p>
+            <pre style="margin:8px 0 4px;"><code>[ai_chatbot agent="sales"]</code></pre>
+            <p>Then configure that agent's model and system prompt in <strong>AI Chatbot → Training &amp; Agents</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- ─── TROUBLESHOOTING ─── -->
+      <div class="section" id="troubleshooting">
+        <div class="section-label">Help</div>
+        <h2>Troubleshooting</h2>
+
+        <h3>Chat widget not appearing</h3>
+        <ul style="padding-left:20px; margin-bottom:14px;">
+          <li style="margin-bottom:5px;">Make sure an API key is saved in <strong>AI Chatbot → Settings</strong>. The widget will not load if no key is stored.</li>
+          <li style="margin-bottom:5px;">Check that <strong>Show on Mobile</strong> is enabled if you are testing on a phone.</li>
+          <li style="margin-bottom:5px;">Clear any caching plugins (WP Rocket, W3 Total Cache, etc.) after saving settings.</li>
+        </ul>
+
+        <h3>API test passes but chat still fails</h3>
+        <ul style="padding-left:20px; margin-bottom:14px;">
+          <li style="margin-bottom:5px;">Check your server's outbound connections — the server must be able to reach <code>api.openai.com</code>.</li>
+          <li style="margin-bottom:5px;">Some shared hosting providers block outbound HTTPS requests. Contact your host to whitelist <code>api.openai.com</code>.</li>
+          <li style="margin-bottom:5px;">Increase the PHP <code>max_execution_time</code> to at least 60 seconds if you see timeout errors.</li>
+        </ul>
+
+        <h3>Settings not saving</h3>
+        <ul style="padding-left:20px; margin-bottom:14px;">
+          <li style="margin-bottom:5px;">Check that JavaScript is enabled and no browser extensions are blocking AJAX requests.</li>
+          <li style="margin-bottom:5px;">Open your browser's developer tools (F12), go to the <strong>Network</strong> tab, and look for the <code>admin-ajax.php</code> request after clicking Save.</li>
+          <li style="margin-bottom:5px;">Check the response — it will contain a specific error message if something went wrong.</li>
+        </ul>
+
+        <div class="alert alert-danger">
+          <div class="alert-icon">🚫</div>
+          <div><strong>Never share your API key.</strong> If your key is compromised, revoke it immediately at <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a> and create a new one.</div>
+        </div>
+      </div>
+
+      <!-- ─── CHANGELOG ─── -->
+      <div class="section" id="changelog">
+        <div class="section-label">History</div>
+        <h2>Changelog</h2>
+
+        <div class="changelog-item">
+          <div class="changelog-version">v1.1.0</div>
+          <ul>
+            <li>Fixed: Conversation history was not being saved or sent to the AI — every message was sent without context (critical bug fix)</li>
+            <li>Fixed: API key was being double-encrypted on save, causing all chat requests to fail</li>
+            <li>Fixed: Auto-heal for existing double-encrypted keys — no need to re-enter the API key after update</li>
+            <li>Fixed: "Show on Mobile" setting was always saved as enabled regardless of the checkbox</li>
+            <li>Fixed: Uninstall now removes the encryption key from the database</li>
+            <li>Fixed: Admin API test button now correctly decrypts the stored key before testing</li>
+            <li>Fixed: Agent type input validated against allowed list before use</li>
+            <li>Fixed: Theme color falls back to default if an invalid hex value is saved</li>
+            <li>Improved: Session IDs now use <code>random_bytes()</code> — cryptographically secure</li>
+            <li>Improved: All debug log calls removed from production code</li>
+            <li>Improved: Network timeout in chat widget shows a specific error message</li>
+            <li>Removed: All dead and commented-out debug code cleaned up</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-version">v1.0.0</div>
+          <ul>
+            <li>Initial release</li>
+            <li>Multiple AI model support: GPT-4, GPT-4 Turbo, GPT-3.5 Turbo</li>
+            <li>Conversation memory with database storage</li>
+            <li>Multiple AI agent types: Default, Sales, Support, Custom</li>
+            <li>Training context customization per agent</li>
+            <li>AES-256-CBC encrypted API key storage</li>
+            <li>Shortcode support: <code>[ai_chatbot]</code></li>
+            <li>Mobile responsive chat widget</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /wrapper -->
+
+</body>
+</html>

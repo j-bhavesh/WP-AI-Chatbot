@@ -1,0 +1,121 @@
+/* AI Chatbot Pro Admin Styles */
+
+.acbp-admin-wrap {
+    max-width: 1200px;
+}
+
+.acbp-admin-header {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 4px solid #0073aa;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.acbp-version {
+    color: #666;
+    font-size: 12px;
+}
+
+.acbp-section {
+    background: #fff;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #ccd0d4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.acbp-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.acbp-tabs {
+    display: flex;
+    border-bottom: 1px solid #ccd0d4;
+    margin: 20px 0 0;
+    background: #fff;
+}
+
+.acbp-tab-button {
+    padding: 12px 24px;
+    border: none;
+    background: #f0f0f0;
+    cursor: pointer;
+    border-right: 1px solid #ccd0d4;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.acbp-tab-button:hover {
+    background: #f5f5f5;
+}
+
+.acbp-tab-button.active {
+    background: #fff;
+    border-bottom: 2px solid #0073aa;
+    color: #0073aa;
+}
+
+.acbp-tab-content {
+    display: none;
+}
+
+.acbp-tab-content.active {
+    display: block;
+}
+
+.acbp-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+.acbp-status-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.acbp-status-error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.acbp-shortcode {
+    background: #f0f0f0;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+#acbp-test-api {
+    margin-left: 10px;
+}
+
+.acbp-notice {
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 3px;
+    display: none;
+}
+
+.acbp-notice-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.acbp-notice-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+textarea[name^="acbp_settings[training_context"] {
+    font-family: monospace;
+    font-size: 13px;
+}

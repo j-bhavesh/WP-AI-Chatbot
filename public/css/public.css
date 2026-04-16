@@ -1,0 +1,366 @@
+/* AI Chatbot Pro Public Styles */
+
+:root {
+    --acbp-primary-color: #0073aa;
+    --acbp-primary-hover: #005a87;
+    --acbp-bg-color: #ffffff;
+    --acbp-text-color: #333333;
+    --acbp-border-color: #e0e0e0;
+    --acbp-bot-bg: #f5f5f5;
+    --acbp-user-bg: var(--acbp-primary-color);
+    --acbp-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Widget Container */
+.acbp-widget {
+    position: fixed;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.acbp-position-right {
+    right: 20px;
+    bottom: 20px;
+}
+
+.acbp-position-left {
+    left: 20px;
+    bottom: 20px;
+}
+
+/* Chat Bubble */
+.acbp-bubble {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--acbp-primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.acbp-bubble:hover {
+    background: var(--acbp-primary-hover);
+    transform: scale(1.05);
+}
+
+.acbp-bubble svg {
+    width: 28px;
+    height: 28px;
+}
+
+.acbp-icon-close {
+    display: none;
+}
+
+.acbp-open .acbp-icon-open {
+    display: none;
+}
+
+.acbp-open .acbp-icon-close {
+    display: block;
+}
+
+/* Chat Window */
+.acbp-chat-window {
+    position: absolute;
+    bottom: 80px;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    height: 550px;
+    max-height: calc(100vh - 100px);
+    background: var(--acbp-bg-color);
+    border-radius: 12px;
+    box-shadow: var(--acbp-shadow);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.acbp-position-right .acbp-chat-window {
+    right: 0;
+}
+
+.acbp-position-left .acbp-chat-window {
+    left: 0;
+}
+
+.acbp-open .acbp-chat-window {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Header */
+.acbp-header {
+    background: var(--acbp-primary-color);
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.acbp-header-avatar {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acbp-header-avatar svg {
+    width: 24px;
+    height: 24px;
+    color: #fff;
+}
+
+.acbp-header-info {
+    flex: 1;
+}
+
+.acbp-header-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.acbp-header-status {
+    font-size: 12px;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.acbp-header-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #4caf50;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.acbp-header-actions {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 5px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.acbp-header-actions:hover {
+    opacity: 1;
+}
+
+/* Messages */
+.acbp-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.acbp-message {
+    max-width: 85%;
+    animation: acbp-fade-in 0.3s ease;
+}
+
+@keyframes acbp-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.acbp-message-bot {
+    align-self: flex-start;
+}
+
+.acbp-message-user {
+    align-self: flex-end;
+}
+
+.acbp-message-content {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.acbp-message-bot .acbp-message-content {
+    background: var(--acbp-bot-bg);
+    color: var(--acbp-text-color);
+    border-bottom-left-radius: 4px;
+}
+
+.acbp-message-user .acbp-message-content {
+    background: var(--acbp-user-bg);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.acbp-message-time {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.acbp-message-bot .acbp-message-time {
+    text-align: left;
+}
+
+/* Typing Indicator */
+.acbp-typing {
+    padding: 0 20px 10px;
+}
+
+.acbp-typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+    background: var(--acbp-bot-bg);
+    border-radius: 18px;
+    width: fit-content;
+}
+
+.acbp-typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: #999;
+    border-radius: 50%;
+    animation: acbp-typing 1.4s infinite;
+}
+
+.acbp-typing-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.acbp-typing-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes acbp-typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Input Area */
+.acbp-input-area {
+    padding: 15px 20px;
+    border-top: 1px solid var(--acbp-border-color);
+    background: #fff;
+}
+
+.acbp-form {
+    display: flex;
+    gap: 10px;
+}
+
+.acbp-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--acbp-border-color);
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.acbp-input:focus {
+    border-color: var(--acbp-primary-color);
+}
+
+.acbp-submit {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--acbp-primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.acbp-submit:hover {
+    background: var(--acbp-primary-hover);
+}
+
+.acbp-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    .acbp-widget {
+        right: 10px !important;
+        left: 10px !important;
+        bottom: 10px;
+    }
+    
+    .acbp-chat-window {
+        width: 100%;
+        max-width: 100%;
+        height: calc(100vh - 90px);
+        max-height: calc(100vh - 90px);
+        position: fixed;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 80px;
+    }
+    
+    .acbp-bubble {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Scrollbar Styling */
+.acbp-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.acbp-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.acbp-messages::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+}
+
+.acbp-messages::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
